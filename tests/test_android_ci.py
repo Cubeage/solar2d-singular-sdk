@@ -124,7 +124,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("    needs: [build]\n", gate)
         self.assertIn("BUILD_RESULT: ${{ needs.build.result }}", gate)
         self.assertNotIn("continue-on-error", self.workflow)
-        self.assertNotRegex(self.workflow, r"runs-on:.*(?:ubuntu|windows|macos)-")
+        self.assertEqual(re.findall(r"(?m)^    runs-on: (.+)$", self.workflow), ["ubuntu-latest", "ubuntu-latest"])
 
     def test_actual_gate_command_fails_closed(self):
         command = re.search(r'(?m)^        run: (test "\$BUILD_RESULT".*)$', self.workflow).group(1)
