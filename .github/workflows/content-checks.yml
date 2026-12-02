@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   plain-language:
-    runs-on: ${{ github.event_name == 'merge_group' && 'sylphx-linux-standard-merge' || 'sylphx-linux-standard' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -24,7 +24,7 @@ jobs:
         continue-on-error: true
 
   zh-hant:
-    runs-on: ${{ github.event_name == 'merge_group' && 'sylphx-linux-standard-merge' || 'sylphx-linux-standard' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -34,8 +34,8 @@ jobs:
         continue-on-error: true
 
   self-hosted-runners:
-    runs-on: ${{ github.event_name == 'merge_group' && 'sylphx-linux-standard-merge' || 'sylphx-linux-standard' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: Cubeage/.github/.github/actions/self-hosted-runners@854d150d886e0a4d15846e87e57ca67c7b8c290e
+      - uses: Cubeage/.github/.github/actions/self-hosted-runners@6dd897a7f0254b45ecbff5c8f4c3971dcc5d73a3
