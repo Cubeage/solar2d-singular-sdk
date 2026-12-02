@@ -1,7 +1,5 @@
 # solar2d-singular
 
-<p align="center"><img src="https://mark.sylphx.com/api/v1/mark/hero.svg?type=aurora&color=0:A02028,50:E03840,100:1A1A1A&text=solar2d-singular&desc=Solar2D%20plugin%20for%20Singular%20attribution" alt="solar2d-singular" /></p>
-
 Solar2D plugin for [Singular](https://www.singular.net/) Attribution SDK.
 
 ## Installation
@@ -49,8 +47,7 @@ Android manifest, and unchanged source copies of `metadata.lua` and
 `corona.gradle`. The `ci-ok` job succeeds only when the build and package checks
 succeed; a failed, cancelled or skipped build cannot pass it. The active
 repository rules require `ci-ok` from GitHub Actions before a queued change can
-merge. That requirement is managed in the [shared merge-queue policy](https://github.com/SylphxAI/.github/blob/main/policy/merge-queue.json),
-not installed by the workflow itself.
+merge.
 
 The workflow pins and verifies its compile-only Solar2D SDK download. It does
 not bundle the Solar2D runtime or change the plugin's Lua API or Singular SDK
